@@ -1,4 +1,4 @@
-// Jenkinsfile - Pipeline de "Sistema Alumnos" (SecureDev · Evaluación Parcial 3 · OCY1102)
+﻿// Jenkinsfile - Pipeline de "Sistema Alumnos" (SecureDev · Evaluación Parcial 3 · OCY1102)
 //
 // Esta es la versión BASE: construye, prueba y despliega en producción.
 // Los marcadores  >>> [ETIQUETA]  indican dónde agregar las etapas de seguridad.
@@ -48,8 +48,25 @@ pipeline {
                 }
             }
         }
+        stage('Security Review (SAST)') {
+            steps {
+                sh '''
+                    .venv/bin/bandit -r app.py -f json -o reports/bandit.json || true
+                    .venv/bin/bandit -r app.py -f txt -o reports/bandit.txt || true
+                    cat reports/bandit.txt
+                '''
+            }
+        }
 
-        // >>> [SEGURIDAD]: aquí van las etapas "Security Review (SAST)" y "Dependency Management"
+        stage('Dependency Management') {
+            steps {
+                sh '''
+                    .venv/bin/pip-audit -r requirements.txt -f json -o reports/pip-audit.json || true
+                    .venv/bin/pip-audit -r requirements.txt -o reports/pip-audit.txt || true
+                    cat reports/pip-audit.txt
+                '''
+            }
+        }
 
         // >>> [ZAP]: aquí van las etapas "Deploy Staging" y "DAST - OWASP ZAP"
 
