@@ -64,7 +64,24 @@ pipeline {
             }
         }
 
-        // >>> [ZAP]: aquí van las etapas "Deploy Staging" y "DAST - OWASP ZAP"
+        stage('Deploy Staging') {
+            steps {
+                sh 'bash scripts/deploy.sh staging 5001'
+            }
+        }
+
+        stage('DAST - OWASP ZAP') {
+            steps {
+                script {
+                    def estado = sh(returnStatus: true, script: 'python3 scripts/zap_scan.py http://jenkins:5001')
+                    if (estado == 2) {
+                        unstable('OWASP ZAP encontró alertas de riesgo High o Medium (revisar reports/zap-report.html)')
+                    } else if (estado != 0) {
+                        error("Error ejecutando OWASP ZAP (código ${estado})")
+                    }
+                }
+            }
+        }
 
         stage('Deploy Producción') {
             // >>> [GATE]: aquí va la condición "when" que protege producción
