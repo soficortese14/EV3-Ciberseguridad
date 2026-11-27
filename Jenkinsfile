@@ -50,16 +50,16 @@ pipeline {
         }
                 stage('Security Review (SAST)') {
             steps {
-                sh '.venv/bin/bandit -r app.py -f json -o reports/bandit.json || true'
-                sh '.venv/bin/bandit -r app.py -f txt -o reports/bandit.txt || true'
+                sh 'bandit -r app.py -f json -o reports/bandit.json || true'
+                sh 'bandit -r app.py -f txt -o reports/bandit.txt || true'
                 sh 'cat reports/bandit.txt'
             }
         }
 
         stage('Dependency Management') {
             steps {
-                sh '.venv/bin/pip-audit -r requirements.txt -f json -o reports/pip-audit.json || true'
-                sh '.venv/bin/pip-audit -r requirements.txt -o reports/pip-audit.txt || true'
+                sh 'pip-audit -r requirements.txt -f json -o reports/pip-audit.json || true'
+                sh 'pip-audit -r requirements.txt -o reports/pip-audit.txt || true'
                 sh 'cat reports/pip-audit.txt'
             }
         }
