@@ -1,4 +1,4 @@
-﻿// Jenkinsfile - Pipeline de "Sistema Alumnos" (SecureDev · Evaluación Parcial 3 · OCY1102)
+// Jenkinsfile - Pipeline de "Sistema Alumnos" (SecureDev · Evaluación Parcial 3 · OCY1102)
 //
 // Esta es la versión BASE: construye, prueba y despliega en producción.
 // Los marcadores  >>> [ETIQUETA]  indican dónde agregar las etapas de seguridad.
